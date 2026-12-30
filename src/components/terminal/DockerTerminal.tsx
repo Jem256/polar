@@ -2,7 +2,7 @@
 /* istanbul ignore file */
 import React, { useEffect, useRef } from 'react';
 import { useParams } from 'react-router';
-import { clipboard, ipcRenderer } from 'electron';
+import { ipcRenderer } from 'electron';
 import { debug, info } from 'electron-log';
 import styled from '@emotion/styled';
 import Dockerode from 'dockerode';
@@ -278,7 +278,7 @@ const DockerTerminal: React.FC = () => {
     ipcRenderer.send(ipcChannels.terminalMenu);
   };
 
-  const keyupEventHandler = (e: KeyboardEvent) => {
+  const keyupEventHandler = async (e: KeyboardEvent) => {
     if (e.ctrlKey) {
       switch (e.key) {
         case '+':
@@ -293,18 +293,22 @@ const DockerTerminal: React.FC = () => {
           break;
         case 'c':
         case 'C':
-          if (e.shiftKey && terminal.current) {
-            const selection = terminal.current.getSelection();
-            if (selection) {
-              clipboard.writeText(selection);
-              message.info(l('cmps.common.CopyIcon.message', { label: '' }));
-            }
-          }
-          break;
         case 'v':
         case 'V':
-          if (e.shiftKey && terminal.current) {
-            terminal.current.paste(clipboard.readText() || '');
+          if (!e.shiftKey || !terminal.current) break;
+          try {
+            if (e.key.toLowerCase() === 'c') {
+              const selection = terminal.current.getSelection();
+              if (selection) {
+                await navigator.clipboard.writeText(selection);
+                message.info(l('cmps.common.CopyIcon.message', { label: '' }));
+              }
+            } else {
+              const contents = await navigator.clipboard.readText();
+              terminal.current?.paste(contents);
+            }
+          } catch (error: any) {
+            notify({ message: l('clipboardErr'), error });
           }
           break;
         default:
