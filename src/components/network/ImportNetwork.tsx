@@ -1,4 +1,5 @@
 import React from 'react';
+import { webUtils } from 'electron';
 import { useAsyncCallback } from 'react-async-hook';
 import { UploadOutlined } from '@ant-design/icons';
 import styled from '@emotion/styled';
@@ -38,7 +39,7 @@ const ImportNetwork: React.FC = () => {
   const { importNetwork } = useStoreActions(s => s.network);
   const importAsync = useAsyncCallback(async (file: RcFile) => {
     try {
-      const network = await importNetwork(file.path);
+      const network = await importNetwork(webUtils.getPathForFile(file));
       notify({ message: l('importSuccess', { name: network.name }) });
       await navigateToNetwork(network.id);
     } catch (error: any) {

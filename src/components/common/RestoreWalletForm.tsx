@@ -1,5 +1,6 @@
 import React from 'react';
 import { basename } from 'path';
+import { webUtils } from 'electron';
 import { UploadOutlined } from '@ant-design/icons';
 import styled from '@emotion/styled';
 import { Alert, Button, Form, Input, Upload } from 'antd';
@@ -73,7 +74,7 @@ const RestoreWalletForm: React.FC<Props> = ({
             accept=".backup"
             disabled={disabled}
             beforeUpload={file => {
-              onBackupChange(file.path);
+              onBackupChange(webUtils.getPathForFile(file));
               return false;
             }}
           >

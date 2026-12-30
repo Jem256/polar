@@ -48,7 +48,7 @@ describe('ImportNetwork component', () => {
     ) as HTMLInputElement;
     // attach the file to the input so the Uploader can receive it
     const file = new File(['asdf'], 'file.zip');
-    file.path = 'file.zip';
+    Object.defineProperty(file, 'path', { value: 'file.zip' });
     Object.defineProperty(fileInput, 'files', { value: [file] });
 
     return {

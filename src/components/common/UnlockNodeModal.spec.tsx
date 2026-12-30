@@ -248,7 +248,7 @@ describe('UnlockNodeModal', () => {
           'input[type=file]',
         ) as HTMLInputElement;
         const file = new File(['backup'], 'channel.backup');
-        file.path = '/tmp/alice/channel.backup';
+        Object.defineProperty(file, 'path', { value: '/tmp/alice/channel.backup' });
         Object.defineProperty(input, 'files', { value: [file] });
         fireEvent.change(input);
       };
