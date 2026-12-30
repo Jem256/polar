@@ -653,6 +653,7 @@
   "cmps.nodeImages.NodeImagesView.warnDesc": "Using custom images or modifying the default commands used for images could potentially make nodes inoperable.",
   "cmps.terminal.DockerTerminal.connected": "Connected to the {{type}} docker container {{name}} ...",
   "cmps.terminal.DockerTerminal.connectErr": "Unable to connect to terminal",
+  "cmps.terminal.DockerTerminal.clipboardErr": "Unable to access the clipboard",
   "cmps.terminal.DockerTerminal.nodeTypeErr": "Invalid node type '{{type}}'",
   "cmps.terminal.DockerTerminal.containerErr": "Docker container '{{name}}' not found",
   "cmps.terminal.DockerTerminal.cliUpdating": "Updating {{cli}} to always use the regtest network",

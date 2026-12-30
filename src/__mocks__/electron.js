@@ -1,4 +1,7 @@
 module.exports = {
+  webUtils: {
+    getPathForFile: file => file.path,
+  },
   ipcRenderer: {
     sendSync: jest.fn(() => ({
       home: 'ELECTRON_PATH[home]',
